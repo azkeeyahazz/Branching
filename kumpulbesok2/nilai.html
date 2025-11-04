@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konversi Nilai ke Bobot & Huruf</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #e7d3e7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+    max-width: 640px;
+    width: 100%;
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 500;
+    color: #444;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid #ccc;
+    margin-top: 5px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+  }
+
+  input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    outline: none;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 16px;
+    background: #8b5cf6;
+    border: none;
+    color: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #7c3aed;
+  }
+
+  .result {
+    margin-top: 25px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+  }
+
+  th {
+    background-color: #ede9fe;
+    color: #4b0082;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(6px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  .info-table {
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Konversi Nilai ke Bobot & Huruf</h2>
+
+  <form id="formNilai">
+    <label for="nama">Nama:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama..." required>
+
+    <label for="nilai">Nilai (0 - 100):</label>
+    <input type="number" id="nilai" min="0" max="100" step="0.01" placeholder="Masukkan nilai..." required>
+
+    <button type="submit">Konversi Nilai</button>
+  </form>
+
+  <div class="result" id="hasil">
+    <h3 style="text-align:center; margin-top:10px;">Hasil Konversi</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Nilai</th>
+          <th>Bobot</th>
+          <th>Huruf</th>
+        </tr>
+      </thead>
+      <tbody id="tabelHasil"></tbody>
+    </table>
+  </div>
+
+  <div class="info-table">
+    <h3 style="text-align:center;">Tabel Konversi Nilai</h3>
+    <table>
+      <tr><th>ANGKA</th><th>BOBOT</th><th>HURUF</th></tr>
+      <tr><td>85,00 - 100,00</td><td>4,00</td><td>A (Amat Baik)</td></tr>
+      <tr><td>80,00 - 84,99</td><td>3,70</td><td>A-</td></tr>
+      <tr><td>75,00 - 79,99</td><td>3,30</td><td>B+</td></tr>
+      <tr><td>70,00 - 74,99</td><td>3,00</td><td>B (Baik)</td></tr>
+      <tr><td>65,00 - 69,99</td><td>2,70</td><td>B-</td></tr>
+      <tr><td>60,00 - 64,99</td><td>2,30</td><td>C+</td></tr>
+      <tr><td>55,00 - 59,99</td><td>2,00</td><td>C (Cukup)</td></tr>
+      <tr><td>40,00 - 54,99</td><td>1,00</td><td>D (Kurang)</td></tr>
+      <tr><td>0,00 - 39,99</td><td>0,00</td><td>E (Gagal)</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+document.getElementById('formNilai').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const nilai = parseFloat(document.getElementById('nilai').value);
+
+  if(!nama || isNaN(nilai)){
+    alert("Isi nama dan nilai dengan benar!");
+    return;
+  }
+
+  if(nilai < 0 || nilai > 100){
+    alert("Nilai harus antara 0 - 100!");
+    return;
+  }
+
+  let bobot, huruf;
+  if (nilai >= 85) {
+    bobot = 4.00; huruf = "A (Amat Baik)";
+  } else if (nilai >= 80) {
+    bobot = 3.70; huruf = "A-";
+  } else if (nilai >= 75) {
+    bobot = 3.30; huruf = "B+";
+  } else if (nilai >= 70) {
+    bobot = 3.00; huruf = "B (Baik)";
+  } else if (nilai >= 65) {
+    bobot = 2.70; huruf = "B-";
+  } else if (nilai >= 60) {
+    bobot = 2.30; huruf = "C+";
+  } else if (nilai >= 55) {
+    bobot = 2.00; huruf = "C (Cukup)";
+  } else if (nilai >= 40) {
+    bobot = 1.00; huruf = "D (Kurang)";
+  } else {
+    bobot = 0.00; huruf = "E (Gagal)";
+  }
+
+  // Tambah baris baru ke tabel tanpa menimpa sebelumnya
+  const hasilBody = document.getElementById('tabelHasil');
+  hasilBody.innerHTML += `
+    <tr>
+      <td>${nama}</td>
+      <td>${nilai.toFixed(2)}</td>
+      <td>${bobot.toFixed(2)}</td>
+      <td>${huruf}</td>
+    </tr>
+  `;
+
+  document.getElementById('hasil').style.display = 'block';
+
+  // Reset input
+  document.getElementById('formNilai').reset();
+});
+</script>
+
+</body>
+</html>
